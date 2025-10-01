@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class MediaEscolar {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        double[] notas = new double[8];
+
+        System.out.println("Digite as 8 notas anuais do aluno:");
+
+        for (int i = 0; i < 8; i++) {
+            System.out.printf("Nota %d: ", i + 1);
+            notas[i] = scanner.nextDouble();
+        }
+
+        // Calculando médias bimestrais (cada nota é um bimestre)
+        double media1 = notas[0]; // 1º bimestre
+        double media2 = notas[1]; // 2º bimestre
+        double media3 = notas[2]; // 3º bimestre
+        double media4 = notas[3]; // 4º bimestre
+        double media5 = notas[4]; // 5º bimestre
+        double media6 = notas[5]; // 6º bimestre
+        double media7 = notas[6]; // 7º bimestre
+        double media8 = notas[7]; // 8º bimestre
+
+        // Mas no exemplo da imagem, parece que as notas bimestrais são agrupadas de 2 em 2 para formar médias semestrais:
+        // Assim, cada semestre tem 2 bimestres, então somamos dois em dois:
+
+        // Calculando médias semestrais
+        double semestre1 = (notas[0] + notas[1]) / 2;
+        double semestre2 = (notas[2] + notas[3]) / 2;
+        double semestre3 = (notas[4] + notas[5]) / 2;
+        double semestre4 = (notas[6] + notas[7]) / 2;
+
+        // Calculando média final (média das médias semestrais)
+        double mediaFinal = (semestre1 + semestre2 + semestre3 + semestre4) / 4;
+
+        System.out.println("\nResultados:");
+
+        System.out.printf("1º Bimestre: %.1f\n", notas[0]);
+        System.out.printf("2º Bimestre: %.1f\n", notas[1]);
+        System.out.printf("3º Bimestre: %.1f\n", notas[2]);
+        System.out.printf("4º Bimestre: %.1f\n", notas[3]);
+        System.out.printf("5º Bimestre: %.1f\n", notas[4]);
+        System.out.printf("6º Bimestre: %.1f\n", notas[5]);
+        System.out.printf("7º Bimestre: %.1f\n", notas[6]);
+        System.out.printf("8º Bimestre: %.1f\n", notas[7]);
+
+        System.out.println("--------------------");
+        System.out.printf("1º Semestre: %.1f\n", semestre1);
+        System.out.printf("2º Semestre: %.1f\n", semestre2);
+        System.out.printf("3º Semestre: %.1f\n", semestre3);
+        System.out.printf("4º Semestre: %.1f\n", semestre4);
+
+        System.out.println("--------------------");
+        System.out.printf("Média Final: %.1f\n", mediaFinal);
+
+        scanner.close();
+    }
+}
